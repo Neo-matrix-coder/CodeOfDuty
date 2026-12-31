@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type {
   AnalyzeResponse,
   ClientQuestion,
@@ -56,6 +56,7 @@ export default function Home() {
   const [vhOpen, setVhOpen] = useState(false);
   const [disclosureOpen, setDisclosureOpen] = useState(false);
   const [isCollapsed, setIsCollapsed] = useState(false);
+  const resultsRef = useRef<HTMLDivElement>(null);
 
   const briefEditTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const questionTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -103,6 +104,7 @@ export default function Home() {
         }
         const parsed = json as AnalyzeResponse;
         setResponse(parsed);
+        setIsCollapsed(true);
 
         setFields(parsed.fields);
         setBrief(parsed.brief);
@@ -118,6 +120,12 @@ export default function Home() {
     },
     [enableGoldfish],
   );
+
+  useEffect(() => {
+    if (response && isCollapsed) {
+      resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [response, isCollapsed]);
 
   const handleFieldOverride = useCallback(
     (key: string, status: ExtractedField["status"]) => {
@@ -244,7 +252,7 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="min-h-full bg-zinc-50 font-sans">
+    <div className="min-h-full bg-slate-50 font-sans">
       <TopBanner />
       <AppHeader
         enableGoldfish={enableGoldfish}
@@ -261,6 +269,61 @@ export default function Home() {
           </div>
         )}
 
+        {/* Pipeline intro strip */}
+        <div className="mb-6">
+          <h2 className="text-sm font-bold text-slate-900 tracking-tight mb-1">
+            Turn messy client messages into evidence-gated briefs
+          </h2>
+          <p className="text-sm text-slate-600 leading-relaxed">
+            A three-stage check extracts verbatim evidence, critiques gaps with
+            Goldfish, then locks unconfirmed items as “To be confirmed” — so you
+            never send unverified scope to a client.
+          </p>
+          <div className="mt-4 flex flex-col sm:flex-row gap-3 sm:items-center">
+            {[
+              {
+                num: "1",
+                title: "Verbatim Extraction",
+                desc: "Pulls exact quotes with [start:end) offsets.",
+              },
+              {
+                num: "2",
+                title: "Goldfish Critic",
+                desc: "Context-isolated audit for assumptions & vague terms.",
+              },
+              {
+                num: "3",
+                title: "TBC-Locked Brief",
+                desc: "Zero ungrounded CONFIRMED items ever pass.",
+              },
+            ].map((step, i) => (
+              <div
+                key={step.num}
+                className={`flex items-center gap-2 px-3 py-2 rounded-lg border text-sm font-medium ${
+                  i === 0
+                    ? "bg-emerald-50 border-emerald-200 text-emerald-900"
+                    : "bg-white border-slate-200 text-slate-700"
+                }`}
+              >
+                <span className={`flex items-center justify-center w-5 h-5 rounded-full text-[10px] font-bold ${
+                  i === 0 ? "bg-emerald-600 text-white" : "bg-slate-200 text-slate-600"
+                }`}>
+                  {step.num}
+                </span>
+                <div>
+                  <div className="font-semibold">{step.title}</div>
+                  <div className="text-[11px] text-slate-500">{step.desc}</div>
+                </div>
+                {i < 2 && (
+                  <svg className="w-3 h-3 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M9 5l7 7-7 7" />
+                  </svg>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+
         <IntakePanel
           rawRequest={rawRequest}
           onRawChange={setRawRequest}
@@ -272,16 +335,18 @@ export default function Home() {
 
         {response && (
           <>
-            <SplitPaneReview
-              response={response}
-              fields={fields}
-              brief={brief}
-              questions={questions}
-              scopeReadinessScore={scopeScore}
-              onFieldOverride={handleFieldOverride}
-              onBriefEdit={handleBriefEdit}
-              onQuestionsChange={handleQuestionsChange}
-            />
+            <div ref={resultsRef} className="mb-6">
+              <SplitPaneReview
+                response={response}
+                fields={fields}
+                brief={brief}
+                questions={questions}
+                scopeReadinessScore={scopeScore}
+                onFieldOverride={handleFieldOverride}
+                onBriefEdit={handleBriefEdit}
+                onQuestionsChange={handleQuestionsChange}
+              />
+            </div>
             <button
               onClick={() => setVhOpen(true)}
               className="mb-6 inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-zinc-300 bg-white text-sm font-medium text-zinc-700 hover:bg-zinc-50"

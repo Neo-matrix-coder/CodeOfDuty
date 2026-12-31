@@ -86,11 +86,7 @@ export function VersionHistoryDrawer(props: VersionHistoryDrawerProps) {
               return (
                 <div
                   key={i}
-                  className="flex items-center gap-3 px-3 py-2.5 rounded-lg border text-left transition"
-                  style={{
-                    backgroundColor: isActive ? "#f0fdf4" : "#f9fafb",
-                    borderColor: isActive ? "#bbf7d0" : "#e5e7eb",
-                  }}
+                  className={`flex items-center gap-3 px-3 py-2.5 rounded-lg border text-left transition ${isActive ? "bg-emerald-50 border-emerald-200" : "bg-zinc-50 border-zinc-200"}`}
                 >
                   <div className="flex-1">
                     <div className="flex items-center gap-1.5">
