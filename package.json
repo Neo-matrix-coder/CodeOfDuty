@@ -6,7 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "tsx scripts/test-stage3.ts",
+    "test:phase1": "tsx scripts/test-stage3.ts",
+    "test:phase2": "tsx scripts/test-phase2.ts",
+    "benchmark": "tsx scripts/eval-benchmark.ts",
+    "test:all": "tsx scripts/test-stage3.ts && tsx scripts/test-phase2.ts && tsx scripts/eval-benchmark.ts"
   },
   "dependencies": {
     "next": "16.5.3",
@@ -21,6 +26,7 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.16",
     "typescript": "^5"
   }
 }
