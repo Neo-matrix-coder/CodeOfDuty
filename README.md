@@ -1,7 +1,7 @@
 # BriefReady — Evidence-Gated Project Brief Review
 
 **CodeOfDuty Hackathon — Team `25cd3014`**  
-**Live Demo:** `[LIVE_VERCEL_URL]`
+**Live Demo:** `https://codeofduty-blond.vercel.app`
 
 BriefReady is a stateless, evidence-gated project brief review web app. It ingests a raw client brief (even a messy WhatsApp message), verifies every claim against the original text using a 3-stage hybrid verification pipeline, and surfaces only what is grounded — locking everything else as "To be confirmed" so teams never send unverified scope to a client.
 
@@ -92,7 +92,7 @@ Every user edit (status override, brief edit, question edit) appends an immutabl
 ## Privacy & Scope Discipline
 
 - **Stateless backend:** No database, no authentication, no server-side storage of raw client requests.
-- **Browser-local only:** Version history, drafts, and PII redaction run in `sessionStorage` / React state.
+- **Browser-local only:** Version history, drafts, and PII redaction run in `sessionStorage` / React state. Client-side redaction masks structured PII patterns (such as phone numbers and email addresses), not free-text person names.
 - **API keys server-side only:** Never exposed to the client bundle.
 - **Explicit cut list (not built):** No auth, no payments, no dashboards, no email/WhatsApp sending, no PDF/DOCX export, no server DB, no external integrations.
 

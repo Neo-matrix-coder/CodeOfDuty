@@ -32,7 +32,7 @@ BriefReady is provider-agnostic. The active provider is selected via `LLM_PROVID
 
 | Provider | Env Var | Default Model | Notes |
 |----------|---------|---------------|-------|
-| Groq | `GROQ_API_KEY` | `llama-3.3-70b-versatile` | OpenAI-compatible JSON mode |
+| Groq | `GROQ_API_KEY` | `openai/gpt-oss-120b` | OpenAI-compatible JSON mode |
 | Google (Gemini) | `GEMINI_API_KEY` | `gemini-2.5-flash` | `responseMimeType: "application/json"` |
 | OpenAI | `OPENAI_API_KEY` | `gpt-4o-mini` | JSON mode (`response_format`) |
 | Anthropic | `ANTHROPIC_API_KEY` | `claude-3-haiku-20240307` | Messages API |

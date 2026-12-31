@@ -1,7 +1,7 @@
 type Provider = "groq" | "google" | "openai" | "anthropic";
 
 const DEFAULT_MODELS: Record<Provider, string> = {
-  groq: "llama-3.3-70b-versatile",
+  groq: "openai/gpt-oss-120b",
   google: "gemini-2.5-flash",
   openai: "gpt-4o-mini",
   anthropic: "claude-3-haiku-20240307",
